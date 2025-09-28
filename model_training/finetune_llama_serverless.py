@@ -105,7 +105,7 @@ def train_llama_model(
     set_seed(42)
 
     # Get HF token from Modal secret
-    access_token = os.environ.get("HUGGINGFACE_TOKEN")
+    access_token = os.environ.get("huggingface_api_key")
 
     # Set environment variables
     os.environ["TOKENIZERS_PARALLELISM"] = "false"
