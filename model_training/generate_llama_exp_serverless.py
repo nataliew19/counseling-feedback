@@ -15,6 +15,9 @@ Sorry output is poorly named here, since its the (SFT) output directory, but oth
 Also, assumes the `test.json` dataset is available locally at model_training/data/feedback_qesconv/. This test set does not have a reference response, just the prompt.
 This is DIFFERENT from the dataset used for training (`feedback_qesconv_labeledsplit`), which has both prompt and reference response for `train.json` and `valid.json`.
 """
+
+# modal run generate_llama_exp_serverless.py --output-dir="/root/model_training/models/output" --dataset-name="feedback_qesconv_reformatted" --start-index=0
+
 import modal
 import os
 from dataclasses import dataclass, field
@@ -41,6 +44,7 @@ image = (
         "numpy",
         "scipy",
         "tqdm",
+        "jsonschema",
     )
     .add_local_dir(".", remote_path="/root/model_training", ignore=["venv", "__pycache__", "*.git*"])
 )
@@ -50,7 +54,7 @@ class ScriptArguments:
     model_name: Optional[str] = field(default="meta-llama/Meta-Llama-3.1-8B-Instruct", metadata={"help": "the model name"})
     packing: Optional[bool] = field(default=True, metadata={"help": "whether to use packing for SFTTrainer"})
     start_index: Optional[int] = field(default=0, metadata={"help": "start index"})
-    dataset_name: Optional[str] = field(default="feedback_qesconv", metadata={"help": "dataset name"})
+    dataset_name: Optional[str] = field(default="feedback_qesconv_reformatted", metadata={"help": "dataset name"})
     threshold: Optional[float] = field(default=0.5, metadata={"help": "threshold"})
     output_dir: Optional[str] = field(default="/root/model_training/models/output", metadata={"help": "output directory where the model checkpoint is located and where experiment generations will be saved"})
 
@@ -65,7 +69,7 @@ MAX_TRIES = 5
 )
 def generate_samples(
     output_dir: str = "/root/model_training/models/output",
-    dataset_name: str = "feedback_qesconv",
+    dataset_name: str = "feedback_qesconv_reformatted",
     start_index: int = 0,
     threshold: float = 0.5,
 ):
@@ -75,13 +79,14 @@ def generate_samples(
     from datasets import load_dataset
     from tqdm import tqdm
     from transformers import set_seed
+    from jsonschema import validate as jsonschema_validate, ValidationError as JsonSchemaValidationError
 
     # Set seed for reproducibility
     set_seed(42)
     torch.manual_seed(42)
 
     # Get HF token from Modal secret
-    access_token = os.environ.get("HUGGINGFACE_TOKEN")
+    access_token = os.environ.get("huggingface_api_key")
 
     # Set environment variables
     os.environ["TOKENIZERS_PARALLELISM"] = "false"
@@ -99,6 +104,7 @@ def generate_samples(
             if "alternative" not in ann:
                 raise Exception("No alternative in annotation!")
 
+
     class StopOnTokens(StoppingCriteria):
         def __call__(self, input_ids: torch.LongTensor, scores: torch.FloatTensor, **kwargs) -> bool:
             stop_ids = [29913, 12258, 500, 2]
@@ -111,7 +117,96 @@ def generate_samples(
         start_index = s.find("Response:")
         start_index += len("Response:")
         extracted_string = s[start_index:].strip()
-        return extracted_string.rstrip('</s>')  # Remove the </s> token
+        return extracted_string.rstrip('</s>') 
+    
+    
+    def extract_json_from_text(text):
+        """Extract the first valid JSON object from text, handling extra data."""
+        import json
+        import re
+        
+        # First try to find JSON starting with {
+        json_start = text.find('{')
+        if json_start == -1:
+            return text.strip()
+        
+        # Extract from the first { to the end
+        potential_json = text[json_start:].strip()
+        
+        # Try to parse the entire string first
+        try:
+            json.loads(potential_json)
+            return potential_json
+        except json.JSONDecodeError:
+            pass
+        
+        # If that fails, try to find the end of the first JSON object
+        brace_count = 0
+        end_pos = -1
+        
+        for i, char in enumerate(potential_json):
+            if char == '{':
+                brace_count += 1
+            elif char == '}':
+                brace_count -= 1
+                if brace_count == 0:
+                    end_pos = i + 1
+                    break
+        
+        if end_pos > 0:
+            first_json = potential_json[:end_pos]
+            try:
+                json.loads(first_json)
+                return first_json
+            except json.JSONDecodeError:
+                pass
+        
+        return potential_json
+
+    def sanitize_annotation(ann: dict) -> dict:
+        """Keep only expected keys to match README output format."""
+        allowed_keys = {"perfect", "goodareas", "feedback", "badareas", "alternative"}
+        sanitized = {k: v for k, v in ann.items() if k in allowed_keys}
+        return sanitized
+
+    # JSON Schema and instruction block to constrain model output
+    JSON_SCHEMA = {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["perfect", "goodareas", "feedback", "badareas", "alternative"],
+        "properties": {
+            "perfect": {"type": "boolean"},
+            "goodareas": {"type": "array", "items": {"type": "string"}},
+            "feedback": {"type": "string"},
+            "badareas": {"type": "array", "items": {"type": "string"}},
+            "alternative": {"type": "string"}
+        }
+    }
+
+    def validate_annotation_schema(obj: dict):
+        jsonschema_validate(instance=obj, schema=JSON_SCHEMA)
+
+    SCHEMA_INSTRUCTION = (
+        "You must return a single JSON object that conforms to the following JSON Schema. "
+        "No extra keys are allowed (additionalProperties=false). Do not include explanations or text outside the JSON.\n\n"
+        f"Schema: {JSON_SCHEMA}\n\n"
+        "Return only JSON. No markdown, no code fences, no trailing text.\n\n"
+    )
+
+    # Few-shot example to steer schema and style
+    FEW_SHOT_EXAMPLE = (
+        "### Input:\n"
+        "Seeker: I'm okay i guess. How are you?\n"
+        "Helper: I'm pretty good, I can't complain. Is there any thing going on with your life that you would like to discuss?\n"
+        "Seeker: My marriage recently fell apart and i had to relocate to NC with my children. That's going as well as you would think it is.\n"
+        "Helper: I know separation isn't easy, especially with children involved. How are you coping with this transition?\n"
+        "Seeker: I guess im okay, a little shaky and still find myself in tears from time to time. Honestly it is nothing new for me. I've suffered from depressions since i was a young teen\n"
+        "Helper: Well breakup is not easy so what you're feeling is normal. Have you ever sought out professional help for depression?\n"
+        "Seeker: Yes I go to the local mental health. I'm actually bipolar 1 which kinda makes my depression a little worse. I see a counselor twice a month. I still however have some trouble in between visits. I just can not afford to be seen more often.\n"
+        "Helper: Are there hobbies or activities that you do that help you cope with issues such as jogging, reading, etc.?\n\n"
+        "### Response:\n"
+        "{\"perfect\": false, \"goodareas\": [], \"feedback\": \"The goal is to provide emotional support and help the seeker feel understood. It would be better to empathize with the seeker's situation before suggesting a coping strategy.\", \"badareas\": [\"Empathy\", \"Suggestions\"], \"alternative\": \"It sounds like you're really trying to manage your depression and it's not easy. It's great that you're seeing a counselor regularly. Can you tell me more about the strategies you're currently using to cope?\"}\n\n"
+    )
 
     print("Loading tokenizer...")
     tokenizer = AutoTokenizer.from_pretrained("meta-llama/Meta-Llama-3.1-8B-Instruct", token=access_token)
@@ -155,7 +250,8 @@ def generate_samples(
             for _ in range(10):
                 helper_line = dataset['test'][ind]['text'].split('Response:')[0].split('\n')[-3]
 
-                original_feedback = dataset['test'][ind]['text'] + json.dumps({"perfect": True})[:-6]
+                # Prepend schema + few-shot example to steer output schema
+                original_feedback = SCHEMA_INSTRUCTION + FEW_SHOT_EXAMPLE + dataset['test'][ind]['text'] + json.dumps({"perfect": True})[:-6]
 
                 new_prompt_encoded = tokenizer(original_feedback, add_special_tokens=False, return_tensors="pt").to(
                     model.device)
@@ -208,8 +304,12 @@ def generate_samples(
                 attempt = 0
                 while attempt < MAX_TRIES:
                     try:
-                        loaded = json.loads(feedback_only)
+                        # Attempt to coerce to first valid JSON substring if extra text exists
+                        json_text = extract_json_from_text(feedback_only)
+                        loaded = json.loads(json_text)
                         print("------- loaded feedback: ", loaded)
+                        # Validate schema; if invalid, trigger retry
+                        validate_annotation_schema(loaded)
                         ann_check(loaded)
 
                         if loaded['perfect']:
@@ -220,7 +320,8 @@ def generate_samples(
                             splitted = splitted[:-2]
                             print("----- splitted before alt: ", splitted)
                             splitted[-1] = f'Helper: {loaded["alternative"]}'
-                            new_prompt = '\n'.join(splitted) + '\n\n### Response:' + json.dumps({"perfect": label})[:-1]
+                            # Prepend schema + few-shot to improvement prompt as well
+                            new_prompt = SCHEMA_INSTRUCTION + FEW_SHOT_EXAMPLE + '\n'.join(splitted) + '\n\n### Response:' + json.dumps({"perfect": label})[:-1]
                             print("----- new prompt: ", new_prompt)
                             new_prompt_encoded = tokenizer(new_prompt, add_special_tokens=False, return_tensors="pt").to(model.device)
                             improved_output = model.generate(**new_prompt_encoded, max_new_tokens=600, do_sample=True, temperature=0.8, eos_token_id=tokenizer.eos_token_id,
@@ -230,20 +331,28 @@ def generate_samples(
                             try:
                                 improved_feedback_only = extract_output(decoded_improved_output)
                                 print(" ======= improved_feedback_only ", improved_feedback_only)
-                                new_loaded = json.loads(improved_feedback_only)
+                                improved_json_text = extract_json_from_text(improved_feedback_only)
+                                new_loaded = json.loads(improved_json_text)
                                 print(" ======= new_loaded", new_loaded)
+                                validate_annotation_schema(new_loaded)
                                 ann_check(new_loaded)
                                 print(" ======= ann_check(new_loaded) passed!")
-                                loaded["improved"] = new_loaded
+                                # If we include improved, sanitize it as well
+                                loaded["improved"] = sanitize_annotation(new_loaded)
                             except:
                                 raise Exception("Failed to load alternative")
 
-                        outputs.append(loaded)
+                        # Sanitize unexpected keys so final outputs match README format
+                        outputs.append(sanitize_annotation(loaded))
                         break
 
-                    except Exception as e:
-                        print(e)
-                        print(f'### Attempt {attempt} Failed to parse output as json\n\n')
+                    except (Exception, JsonSchemaValidationError) as e:
+                        print(f"### Attempt {attempt + 1} Failed to parse output as json")
+                        print(f"Error: {e}")
+                        print(f"Raw feedback: {feedback_only[:200]}...")
+                        print(f"Extracted JSON: {json_text[:200] if 'json_text' in locals() else 'N/A'}...")
+                        print(f"Full decoded output: {decoded_output[:500]}...")
+                        print("---\n")
                         attempt += 1
 
             generations.append({
@@ -251,7 +360,7 @@ def generate_samples(
                 "helper_index": dataset['test'][ind]["helper_index"],
                 "conv_index": dataset['test'][ind]["conv_index"],
                 "output": outputs,
-                "percent": true_count/len(outputs)
+                "percent": true_count/len(outputs) if len(outputs) > 0 else 0.0
             })
 
             model_name = output_dir.split('/')[-1]
@@ -271,7 +380,7 @@ def generate_samples(
 @app.local_entrypoint()
 def main(
     output_dir: str = "/root/model_training/models/output",     # default SFT output directory
-    dataset_name: str = "feedback_qesconv",
+    dataset_name: str = "feedback_qesconv_reformatted",
     start_index: int = 0,
     threshold: float = 0.5,
 ):
