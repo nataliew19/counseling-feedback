@@ -23,6 +23,8 @@ import os
 from dataclasses import dataclass, field
 from typing import Optional
 import json
+from huggingface_hub import login
+login(token = os.environ.get("huggingface_api_key"))
 
 app = modal.App("generate-multilevelfeedback-llama")
 
@@ -56,9 +58,9 @@ class ScriptArguments:
     start_index: Optional[int] = field(default=0, metadata={"help": "start index"})
     dataset_name: Optional[str] = field(default="feedback_qesconv_reformatted", metadata={"help": "dataset name"})
     threshold: Optional[float] = field(default=0.5, metadata={"help": "threshold"})
-    output_dir: Optional[str] = field(default="/root/model_training/models/output", metadata={"help": "output directory where the model checkpoint is located and where experiment generations will be saved"})
+    output_dir: Optional[str] = field(default="/root/model_training/models/output_research", metadata={"help": "output directory where the model checkpoint is located and where experiment generations will be saved"})
 
-MAX_TRIES = 5
+MAX_TRIES = 2  # Reduced from 5 to 2 for faster generation
 
 @app.function(
     image=image,
@@ -68,10 +70,10 @@ MAX_TRIES = 5
     secrets=[modal.Secret.from_name("huggingface-secret")]
 )
 def generate_samples(
-    output_dir: str = "/root/model_training/models/output",
+    output_dir: str = "/root/model_training/models/output_research",
     dataset_name: str = "feedback_qesconv_reformatted",
     start_index: int = 0,
-    threshold: float = 0.5,
+    threshold: float = 0.8,  # Higher threshold = fewer improvement generations
 ):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, StoppingCriteria, StoppingCriteriaList
@@ -176,9 +178,17 @@ def generate_samples(
         "required": ["perfect", "goodareas", "feedback", "badareas", "alternative"],
         "properties": {
             "perfect": {"type": "boolean"},
-            "goodareas": {"type": "array", "items": {"type": "string"}},
+            "goodareas": {
+                "type": "array", 
+                "items": {"type": "string"},
+                "description": "Areas where helper excelled. Choose from: Reflections, Questions, Suggestions, Validation, Self-disclosure, Empathy, Professionalism, Structure"
+            },
             "feedback": {"type": "string"},
-            "badareas": {"type": "array", "items": {"type": "string"}},
+            "badareas": {
+                "type": "array", 
+                "items": {"type": "string"},
+                "description": "Areas needing improvement. Choose from: Reflections, Questions, Suggestions, Validation, Self-disclosure, Empathy, Professionalism, Structure"
+            },
             "alternative": {"type": "string"}
         }
     }
@@ -190,6 +200,8 @@ def generate_samples(
         "You must return a single JSON object that conforms to the following JSON Schema. "
         "No extra keys are allowed (additionalProperties=false). Do not include explanations or text outside the JSON.\n\n"
         f"Schema: {JSON_SCHEMA}\n\n"
+        "For goodareas and badareas, choose from these specific categories: "
+        "Reflections, Questions, Suggestions, Validation, Self-disclosure, Empathy, Professionalism, Structure\n\n"
         "Return only JSON. No markdown, no code fences, no trailing text.\n\n"
     )
 
@@ -247,54 +259,19 @@ def generate_samples(
         for ind in tqdm(range(start_index, len(dataset['test']))):
             outputs = []
             true_count = 0
-            for _ in range(10):
+            for _ in range(2):  # reduced samples for faster generation
                 helper_line = dataset['test'][ind]['text'].split('Response:')[0].split('\n')[-3]
 
-                # Prepend schema + few-shot example to steer output schema
-                original_feedback = SCHEMA_INSTRUCTION + FEW_SHOT_EXAMPLE + dataset['test'][ind]['text'] + json.dumps({"perfect": True})[:-6]
+                # Use just the test prompt with schema instruction
+                original_feedback = SCHEMA_INSTRUCTION + dataset['test'][ind]['text']
 
-                new_prompt_encoded = tokenizer(original_feedback, add_special_tokens=False, return_tensors="pt").to(
-                    model.device)
-
-                outputs_m = model(**new_prompt_encoded)
-                logits = outputs_m.logits
-
-                last_token_logits = logits[0, -1, :]
-                probabilities = softmax(last_token_logits, dim=0)
-                max_prob_index = torch.argmax(probabilities).item()
-                predicted_token = tokenizer.convert_ids_to_tokens(max_prob_index)
-
-                # Get the token ID for 'true'
-                t_index = tokenizer.convert_tokens_to_ids('true')
-                print(f"t_index: {t_index}")
-
-                # Check if the token exists in the vocabulary
-                if t_index == tokenizer.unk_token_id:
-                    print("Warning: 'true' token not found in vocabulary")
-                    probability_of_t = 0
-                else:
-                    # Make sure t_index is within the range of the probabilities tensor
-                    if t_index < len(probabilities):
-                        probability_of_t = probabilities[t_index].item()
-                    else:
-                        print(f"Warning: t_index ({t_index}) is out of range for probabilities tensor (length {len(probabilities)})")
-                        probability_of_t = 0
-
-                print(f"Probability of 'true': {probability_of_t}")
-
-                if probability_of_t > threshold:
-                    feedback_to_continue = original_feedback + ' true'
-                    label = True
-                else:
-                    feedback_to_continue = original_feedback + ' false'
-                    label = False
-
-                query = tokenizer(feedback_to_continue, add_special_tokens=False, return_tensors="pt").to(
-                    model.device)
-                output = model.generate(**query, max_new_tokens=600, do_sample=True, temperature=0.8,
+                # Generate initial response
+                query = tokenizer(original_feedback, add_special_tokens=False, return_tensors="pt").to(model.device)
+                output = model.generate(**query, max_new_tokens=200, do_sample=True, temperature=0.7,
                                         eos_token_id=tokenizer.eos_token_id,
                                         pad_token_id=tokenizer.pad_token_id,
-                                        stopping_criteria=StoppingCriteriaList([StopOnTokens()]))
+                                        stopping_criteria=StoppingCriteriaList([StopOnTokens()]),
+                                        top_p=0.9, repetition_penalty=1.1)
 
                 decoded_output = tokenizer.decode(output[0], skip_special_tokens=True)
                 feedback_only = extract_output(decoded_output)
@@ -312,38 +289,98 @@ def generate_samples(
                         validate_annotation_schema(loaded)
                         ann_check(loaded)
 
-                        if loaded['perfect']:
+                        # SELF-SCORING: Model evaluates its own output quality
+                        # Create prompt for self-evaluation
+                        self_score_prompt = original_feedback + feedback_only + "\n\nIs this feedback perfect? Answer true or false:"
+                        self_score_query = tokenizer(self_score_prompt, add_special_tokens=False, return_tensors="pt").to(model.device)
+                        
+                        # Get model's self-evaluation (single forward pass)
+                        with torch.no_grad():
+                            self_score_output = model(**self_score_query)
+                            logits = self_score_output.logits
+                            last_token_logits = logits[0, -1, :]
+                            probabilities = softmax(last_token_logits, dim=0)
+                            
+                            # Get probability of 'true' token
+                            true_token_id = tokenizer.convert_tokens_to_ids('true')
+                            if true_token_id != tokenizer.unk_token_id and true_token_id < len(probabilities):
+                                self_score_prob = probabilities[true_token_id].item()
+                            else:
+                                self_score_prob = 0.0
+                        
+                        print(f"Self-score probability: {self_score_prob}")
+                        
+                        # Use self-scoring instead of generated 'perfect' field
+                        is_perfect = self_score_prob > threshold
+                        
+                        if is_perfect:
                             true_count += 1
-
+                            # Perfect response - use as chosen with score
+                            chosen_response = sanitize_annotation(loaded)
+                            chosen_response["self_score"] = self_score_prob
+                            outputs.append(chosen_response)
                         else:
+                            # Not perfect - generate improved version for preference pair
                             splitted = dataset['test'][ind]['text'].split('Response:')[0].split('\n')
                             splitted = splitted[:-2]
-                            print("----- splitted before alt: ", splitted)
                             splitted[-1] = f'Helper: {loaded["alternative"]}'
-                            # Prepend schema + few-shot to improvement prompt as well
-                            new_prompt = SCHEMA_INSTRUCTION + FEW_SHOT_EXAMPLE + '\n'.join(splitted) + '\n\n### Response:' + json.dumps({"perfect": label})[:-1]
-                            print("----- new prompt: ", new_prompt)
+                            new_prompt = SCHEMA_INSTRUCTION + '\n'.join(splitted) + '\n\n### Response:'
+                            
+                            # Generate improved response
                             new_prompt_encoded = tokenizer(new_prompt, add_special_tokens=False, return_tensors="pt").to(model.device)
-                            improved_output = model.generate(**new_prompt_encoded, max_new_tokens=600, do_sample=True, temperature=0.8, eos_token_id=tokenizer.eos_token_id,
-                                        pad_token_id=tokenizer.pad_token_id,  stopping_criteria=StoppingCriteriaList([StopOnTokens()]))
+                            improved_output = model.generate(**new_prompt_encoded, max_new_tokens=200, do_sample=True, temperature=0.7,
+                                                            eos_token_id=tokenizer.eos_token_id, pad_token_id=tokenizer.pad_token_id,
+                                                            stopping_criteria=StoppingCriteriaList([StopOnTokens()]),
+                                                            top_p=0.9, repetition_penalty=1.1)
                             decoded_improved_output = tokenizer.decode(improved_output[0])
 
                             try:
                                 improved_feedback_only = extract_output(decoded_improved_output)
-                                print(" ======= improved_feedback_only ", improved_feedback_only)
                                 improved_json_text = extract_json_from_text(improved_feedback_only)
                                 new_loaded = json.loads(improved_json_text)
-                                print(" ======= new_loaded", new_loaded)
                                 validate_annotation_schema(new_loaded)
                                 ann_check(new_loaded)
-                                print(" ======= ann_check(new_loaded) passed!")
-                                # If we include improved, sanitize it as well
-                                loaded["improved"] = sanitize_annotation(new_loaded)
-                            except:
-                                raise Exception("Failed to load alternative")
-
-                        # Sanitize unexpected keys so final outputs match README format
+                                
+                                # Self-score the improved response
+                                improved_score_prompt = new_prompt + improved_feedback_only + "\n\nIs this feedback perfect? Answer true or false:"
+                                improved_score_query = tokenizer(improved_score_prompt, add_special_tokens=False, return_tensors="pt").to(model.device)
+                                
+                                with torch.no_grad():
+                                    improved_score_output = model(**improved_score_query)
+                                    improved_logits = improved_score_output.logits
+                                    improved_last_token_logits = improved_logits[0, -1, :]
+                                    improved_probabilities = softmax(improved_last_token_logits, dim=0)
+                                    
+                                    true_token_id = tokenizer.convert_tokens_to_ids('true')
+                                    if true_token_id != tokenizer.unk_token_id and true_token_id < len(improved_probabilities):
+                                        improved_score_prob = improved_probabilities[true_token_id].item()
+                                    else:
+                                        improved_score_prob = 0.0
+                                
+                                print(f"Improved self-score probability: {improved_score_prob}")
+                                
+                                # Create preference pair with scores: improved (chosen) vs original (rejected)
+                                chosen_response = sanitize_annotation(new_loaded)
+                                chosen_response["self_score"] = improved_score_prob
+                                
+                                rejected_response = sanitize_annotation(loaded)
+                                rejected_response["self_score"] = self_score_prob
+                                
+                                preference_pair = {
+                                    "chosen": chosen_response,
+                                    "rejected": rejected_response,
+                                    "prompt": dataset['test'][ind]['text'],
+                                    "original_score": self_score_prob,
+                                    "improved_score": improved_score_prob,
+                                    "score_improvement": improved_score_prob - self_score_prob
+                                }
+                                outputs.append(preference_pair)
+                                
+                            except Exception as e:
+                                print(f"Failed to generate improved version: {e}")
+                                # Fallback to original if improvement fails
                         outputs.append(sanitize_annotation(loaded))
+                        
                         break
 
                     except (Exception, JsonSchemaValidationError) as e:
@@ -365,24 +402,31 @@ def generate_samples(
 
             model_name = output_dir.split('/')[-1]
 
-            # Save results to the persistent volume
-            exp_dir = "/root/model_training/models/exp"
-            os.makedirs(exp_dir, exist_ok=True)
-            output_file = f'{exp_dir}/{dataset_name}_{model_name}_generations_{start_index}.json'
-            with open(output_file, "w") as outfile:
-                json.dump(generations, outfile)
+            # Save results every 5 prompts for better progress tracking
+            if (ind - start_index + 1) % 5 == 0:
+                exp_dir = "/root/model_training/models/exp_research"
+                os.makedirs(exp_dir, exist_ok=True)
+                output_file = f'{exp_dir}/{dataset_name}_{model_name}_generations_{start_index}.json'
+                with open(output_file, "w") as outfile:
+                    json.dump(generations, outfile)
+                print(f"Saved {len(generations)} generations to: {output_file}")
 
-            print(f"Saved generations to: {output_file}")
+    # Final save
+    exp_dir = "/root/model_training/models/exp_research"
+    os.makedirs(exp_dir, exist_ok=True)
+    output_file = f'{exp_dir}/{dataset_name}_{model_name}_generations_{start_index}.json'
+    with open(output_file, "w") as outfile:
+        json.dump(generations, outfile)
 
-    print("GENERATION COMPLETE")
+    print(f"GENERATION COMPLETE - Saved {len(generations)} generations to: {output_file}")
     return output_file
 
 @app.local_entrypoint()
 def main(
-    output_dir: str = "/root/model_training/models/output",     # default SFT output directory
+    output_dir: str = "/root/model_training/models/output_research",     # default SFT output directory
     dataset_name: str = "feedback_qesconv_reformatted",
     start_index: int = 0,
-    threshold: float = 0.5,
+    threshold: float = 0.8,
 ):
     print(f"Starting LLaMA generation with output_dir: {output_dir}")
     print(f"Dataset: {dataset_name}")

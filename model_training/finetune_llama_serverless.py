@@ -12,6 +12,8 @@ import modal
 import os
 from dataclasses import dataclass, field
 from typing import Optional
+from huggingface_hub import login
+login(token = os.environ.get("huggingface_api_key"))
 
 app = modal.App("finetune-multilevelfeedback-llama")
 
@@ -49,16 +51,16 @@ class ScriptArguments:
     lora_dropout: Optional[float] = field(default=0.05, metadata={"help": "the lora dropout parameter"})
     lora_r: Optional[int] = field(default=8, metadata={"help": "the lora r parameter"})
 
-    # Training arguments
+    # Training arguments - Optimized for LLaMA 3.1 8B SFT
     per_device_train_batch_size: Optional[int] = field(default=1, metadata={"help": "batch size per device"})
-    gradient_accumulation_steps: Optional[int] = field(default=4, metadata={"help": "gradient accumulation steps"})
-    warmup_steps: Optional[int] = field(default=100, metadata={"help": "warmup steps"})
+    gradient_accumulation_steps: Optional[int] = field(default=16, metadata={"help": "gradient accumulation steps"})
+    warmup_steps: Optional[int] = field(default=50, metadata={"help": "warmup steps"})
     num_train_epochs: Optional[float] = field(default=3.0, metadata={"help": "number of training epochs"})
     learning_rate: Optional[float] = field(default=2e-4, metadata={"help": "learning rate"})
     optim: Optional[str] = field(default="paged_adamw_32bit", metadata={"help": "optimizer"})
-    weight_decay: Optional[float] = field(default=0.001, metadata={"help": "weight decay"})
-    lr_scheduler_type: Optional[str] = field(default="linear", metadata={"help": "learning rate scheduler"})
-    output_dir: Optional[str] = field(default="/root/model_training/models/output", metadata={"help": "SFT output directory"})
+    weight_decay: Optional[float] = field(default=0.01, metadata={"help": "weight decay"})
+    lr_scheduler_type: Optional[str] = field(default="cosine", metadata={"help": "learning rate scheduler"})
+    output_dir: Optional[str] = field(default="/root/model_training/models/output_research", metadata={"help": "SFT output directory"})
     report_to: Optional[str] = field(default="none", metadata={"help": "reporting"})
     gradient_checkpointing: Optional[bool] = field(default=True, metadata={"help": "gradient checkpointing"})
 
@@ -80,7 +82,10 @@ def train_llama_model(
     num_train_epochs: float = 3.0,
     learning_rate: float = 2e-4,
     per_device_train_batch_size: int = 1,
-    gradient_accumulation_steps: int = 4,
+    gradient_accumulation_steps: int = 16,
+    warmup_steps: int = 50,
+    weight_decay: float = 0.01,
+    lr_scheduler_type: str = "cosine",
     lora_r: int = 8,
     lora_alpha: float = 16,
     lora_dropout: float = 0.05,
@@ -184,21 +189,22 @@ def train_llama_model(
     base_model.gradient_checkpointing_enable()
     base_model.config.use_cache = False
 
-    # Create training arguments
+    # Create training arguments - Optimized for LLaMA 3.1 8B SFT
     training_args = TrainingArguments(
-        output_dir="/root/model_training/models/output",
+        output_dir="/root/model_training/models/output_research",
         per_device_train_batch_size=per_device_train_batch_size,
         gradient_accumulation_steps=gradient_accumulation_steps,
-        warmup_steps=100,
+        warmup_steps=warmup_steps,
         num_train_epochs=num_train_epochs,
         learning_rate=learning_rate,
         optim="paged_adamw_32bit",
-        weight_decay=0.001,
-        lr_scheduler_type="linear",
+        weight_decay=weight_decay,
+        lr_scheduler_type=lr_scheduler_type,
         report_to="none",
         gradient_checkpointing=True,
         logging_steps=10,
         save_steps=100,
+        bf16=True,  # Use bf16 for better stability with LLaMA 3.1
     )
 
     # Create SFT trainer
@@ -273,7 +279,10 @@ def main(
     num_train_epochs: float = 3.0,
     learning_rate: float = 2e-4,
     per_device_train_batch_size: int = 1,
-    gradient_accumulation_steps: int = 4,
+    gradient_accumulation_steps: int = 16,
+    warmup_steps: int = 50,
+    weight_decay: float = 0.01,
+    lr_scheduler_type: str = "cosine",
     lora_r: int = 8,
     lora_alpha: float = 16,
     lora_dropout: float = 0.05,
@@ -283,6 +292,10 @@ def main(
     print(f"Training epochs: {num_train_epochs}")
     print(f"Learning rate: {learning_rate}")
     print(f"Batch size: {per_device_train_batch_size}")
+    print(f"Gradient accumulation steps: {gradient_accumulation_steps}")
+    print(f"Warmup steps: {warmup_steps}")
+    print(f"Weight decay: {weight_decay}")
+    print(f"LR scheduler: {lr_scheduler_type}")
     print(f"LoRA r: {lora_r}, alpha: {lora_alpha}, dropout: {lora_dropout}")
 
     # Run the training
@@ -293,6 +306,9 @@ def main(
         learning_rate=learning_rate,
         per_device_train_batch_size=per_device_train_batch_size,
         gradient_accumulation_steps=gradient_accumulation_steps,
+        warmup_steps=warmup_steps,
+        weight_decay=weight_decay,
+        lr_scheduler_type=lr_scheduler_type,
         lora_r=lora_r,
         lora_alpha=lora_alpha,
         lora_dropout=lora_dropout,
