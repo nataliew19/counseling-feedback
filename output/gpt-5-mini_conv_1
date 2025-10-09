@@ -1,0 +1,122 @@
+[
+  {
+    "helper": "Hey, hi are you doing today?",
+    "perfect": false,
+    "goodareas": ["Professionalism", "Questions"],
+    "feedback": "The helper greets the seeker and asks how they are doing, which is friendly and encourages engagement.",
+    "badareas": ["Structure", "Empathy", "Validation", "Reflections", "Suggestions"],
+    "alternative": "Hi there! How are you feeling today?"
+  },
+  {
+    "helper": "I'm pretty good, I can't complain. Is there any thing going on with your life that you would like to discuss?",
+    "perfect": false,
+    "goodareas": ["Questions", "Professionalism"],
+    "feedback": "The helper asks a follow-up question that invites the seeker to share, which is appropriate. The personal response is fine but could be slightly more empathetic.",
+    "badareas": ["Empathy", "Validation", "Reflections", "Structure"],
+    "alternative": "I'm doing well, thanks for asking. How have things been going for you lately?"
+  },
+  {
+    "helper": "I know separation isn't easy, especially with children involved. How are you coping with this transition?",
+    "perfect": true,
+    "goodareas": ["Empathy", "Questions", "Validation"],
+    "feedback": "The helper shows empathy, acknowledges the difficulty of the situation, and asks a relevant question to explore feelings. This is supportive and appropriate.",
+    "badareas": [],
+    "alternative": ""
+  },
+  {
+    "helper": "Well breakup is not easy so what you're feeling is normal. Have you ever sought out professional help for depression?",
+    "perfect": false,
+    "goodareas": ["Empathy", "Validation", "Questions"],
+    "feedback": "The helper normalizes the seeker’s feelings and asks about professional help, which is supportive. Minor grammar issues could be improved.",
+    "badareas": ["Structure", "Professionalism"],
+    "alternative": "Breakups are really hard, and it's normal to feel this way. Have you considered seeking professional help for your depression?"
+  },
+  {
+    "helper": "Are there hobbies or activities that you do that help you cope with issues such as jogging, reading, etc.?",
+    "perfect": true,
+    "goodareas": ["Questions", "Reflections", "Suggestions"],
+    "feedback": "The helper asks a constructive question to explore coping mechanisms, which is appropriate and supportive.",
+    "badareas": [],
+    "alternative": ""
+  },
+  {
+    "helper": "Its good to see that you have activities you participate in that helps you cope. I also play video games to just get away mentally too. But yes, even hobbies are not the cure for issue but rather helps with the symptoms.",
+    "perfect": false,
+    "goodareas": ["Validation", "Empathy"],
+    "feedback": "The helper validates the seeker’s coping strategies and shares a personal connection. Minor grammar issues and informal phrasing reduce professionalism.",
+    "badareas": ["Structure", "Professionalism"],
+    "alternative": "It's great that you have hobbies to help you cope. While they don't solve everything, they can help manage symptoms and give you a mental break."
+  },
+  {
+    "helper": "I love to play shooters and sports lol. I will be getting into the VR world very soon.",
+    "perfect": false,
+    "goodareas": ["Self-disclosure", "Empathy"],
+    "feedback": "The helper shares personal interests, which builds rapport. Informal language ('lol') and lack of reflection on the seeker’s interest slightly reduce supportiveness.",
+    "badareas": ["Structure", "Professionalism", "Validation"],
+    "alternative": "I enjoy playing shooters and sports games. I’m also planning to explore VR gaming soon. What about you—what kind of games do you enjoy most?"
+  },
+  {
+    "helper": "I'm scared as well as it may feel too realistic for me.",
+    "perfect": false,
+    "goodareas": ["Empathy", "Self-disclosure"],
+    "feedback": "The helper empathizes with the seeker’s concern about VR, which is good. Minor grammar issues reduce clarity.",
+    "badareas": ["Structure", "Professionalism", "Questions", "Reflections"],
+    "alternative": "I can understand that—it might feel too realistic for me too. Have you tried any VR games before?"
+  },
+  {
+    "helper": "hahaha...Have you tslked to family and friends about the situation? How did they respond and what suggestions did they offer?",
+    "perfect": false,
+    "goodareas": ["Questions"],
+    "feedback": "The helper asks a relevant question to explore support networks. Humor and typos ('tslked') reduce professionalism.",
+    "badareas": ["Professionalism", "Structure", "Empathy", "Validation"],
+    "alternative": "Have you had a chance to talk to family or friends about the situation? How did they respond and what advice did they give?"
+  },
+  {
+    "helper": "Do you want the relationship to be over or you are truly done and want to move on?",
+    "perfect": false,
+    "goodareas": ["Questions", "Reflections"],
+    "feedback": "The helper prompts the seeker to reflect on their feelings, which is supportive. Minor grammatical restructuring would improve clarity.",
+    "badareas": ["Professionalism", "Empathy", "Validation", "Structure"],
+    "alternative": "Do you feel ready to move on from the relationship, or are you still processing your feelings?"
+  },
+  {
+    "helper": "Although it's tough for the children, it's positive to hear that maybe it was for the best. The family seemed to echo your same feelings so it could be for the best.",
+    "perfect": false,
+    "goodareas": ["Validation", "Empathy"],
+    "feedback": "The helper validates the seeker’s perspective and normalizes the situation. Repetition of 'for the best' reduces fluidity and professionalism.",
+    "badareas": ["Structure", "Professionalism", "Suggestions"],
+    "alternative": "Although it’s tough for the children, it sounds like this might have been the best decision. It’s encouraging that your family seems to agree."
+  },
+  {
+    "helper": "Some children may act out if they have trouble expressing how they feel. I would suggest having regular talks with them and being transparent.",
+    "perfect": true,
+    "goodareas": ["Suggestions", "Professionalism", "Validation"],
+    "feedback": "The helper offers practical advice and validates the seeker’s concern. Clear and professional.",
+    "badareas": [],
+    "alternative": ""
+  },
+  {
+    "helper": "Oh wow, well its good that an explanation was there for him to understand. As time goes on, it will become easier",
+    "perfect": false,
+    "goodareas": ["Validation", "Empathy"],
+    "feedback": "The helper validates the seeker’s effort and reassures them. Minor grammar issues ('its' → 'it's') reduce professionalism.",
+    "badareas": ["Structure", "Suggestions"],
+    "alternative": "It’s great that you were able to explain things to him. Over time, it should get easier for him to understand and adjust."
+  },
+  {
+    "helper": "No problem, the pleasure was all mines!",
+    "perfect": false,
+    "goodareas": ["Professionalism"],
+    "feedback": "The helper closes the conversation warmly, but the typo ('mines' → 'mine') reduces professionalism.",
+    "badareas": ["Structure", "Grammar"],
+    "alternative": "No problem, the pleasure was all mine!"
+  },
+  {
+    "helper": "You too, thanks!",
+    "perfect": true,
+    "goodareas": ["Professionalism", "Politeness"],
+    "feedback": "The helper responds politely and appropriately closes the conversation.",
+    "badareas": [],
+    "alternative": ""
+  }
+]

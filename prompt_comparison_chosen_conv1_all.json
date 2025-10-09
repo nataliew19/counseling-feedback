@@ -1,0 +1,477 @@
+[
+  {
+    "prompt": "<s>Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive feedback to the Helper's last response.\n\n### Input:\nSeeker: Hello?\nHelper: Hey, hi are you doing today?\n\n### Response:",
+    "model_response": {
+      "perfect": false,
+      "goodareas": [
+        "Empathy"
+      ],
+      "feedback": "I appreciated how you immediately acknowledged my greeting.",
+      "badareas": [],
+      "alternative": "",
+      "self_score": 3.1948089599609375e-05
+    },
+    "reference_response": {
+      "helper": "Hey, hi are you doing today?",
+      "perfect": false,
+      "goodareas": [
+        "Professionalism",
+        "Questions"
+      ],
+      "feedback": "The helper greets the seeker and asks how they are doing, which is friendly and encourages engagement.",
+      "badareas": [
+        "Structure",
+        "Empathy",
+        "Validation",
+        "Reflections",
+        "Suggestions"
+      ],
+      "alternative": "Hi there! How are you feeling today?"
+    },
+    "helper_index": 0,
+    "conv_index": 0
+  },
+  {
+    "prompt": "<s>Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive feedback to the Helper's last response.\n\n### Input:\nSeeker: Hello?\nHelper: Hey, hi are you doing today?\nSeeker: I'm okay i guess. How are you?\nHelper: I'm pretty good, I can't complain. Is there any thing going on with your life that you would like to discuss?\n\n### Response:",
+    "model_response": {
+      "perfect": true,
+      "goodareas": [
+        "Suggestions"
+      ],
+      "feedback": "The Helper made me feel better by giving me some advice.",
+      "badareas": [
+        "Questions",
+        "Reflections"
+      ],
+      "alternative": "The Helper could have asked me more specific questions about how I was feeling instead of just asking me if I was doing well.",
+      "self_score": 5.21540641784668e-06
+    },
+    "reference_response": {
+      "helper": "I'm pretty good, I can't complain. Is there any thing going on with your life that you would like to discuss?",
+      "perfect": false,
+      "goodareas": [
+        "Questions",
+        "Professionalism"
+      ],
+      "feedback": "The helper asks a follow-up question that invites the seeker to share, which is appropriate. The personal response is fine but could be slightly more empathetic.",
+      "badareas": [
+        "Empathy",
+        "Validation",
+        "Reflections",
+        "Structure"
+      ],
+      "alternative": "I'm doing well, thanks for asking. How have things been going for you lately?"
+    },
+    "helper_index": 1,
+    "conv_index": 0
+  },
+  {
+    "prompt": "<s>Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive feedback to the Helper's last response.\n\n### Input:\nSeeker: Hello?\nHelper: Hey, hi are you doing today?\nSeeker: I'm okay i guess. How are you?\nHelper: I'm pretty good, I can't complain. Is there any thing going on with your life that you would like to discuss?\nSeeker: My marriage recently fell apart and i had to relocate to NC with my children. That's going as well as you would think it is.\nHelper: I know separation isn't easy, especially with children involved. How are you coping with this transition?\n\n### Response:",
+    "model_response": {
+      "perfect": false,
+      "goodareas": [
+        "Empathy",
+        "Professionalism"
+      ],
+      "feedback": "The Helper showed empathy towards the Seeker by asking about their life situation.",
+      "badareas": [
+        "Reflections",
+        "Structure"
+      ],
+      "alternative": "The Helper could have helped the Seeker reflect more deeply on their situation and provided a clear structure for the conversation.",
+      "self_score": 2.3543834686279297e-06
+    },
+    "reference_response": {
+      "helper": "I know separation isn't easy, especially with children involved. How are you coping with this transition?",
+      "perfect": true,
+      "goodareas": [
+        "Empathy",
+        "Questions",
+        "Validation"
+      ],
+      "feedback": "The helper shows empathy, acknowledges the difficulty of the situation, and asks a relevant question to explore feelings. This is supportive and appropriate.",
+      "badareas": [],
+      "alternative": ""
+    },
+    "helper_index": 2,
+    "conv_index": 0
+  },
+  {
+    "prompt": "<s>Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive feedback to the Helper's last response.\n\n### Input:\nSeeker: Hello?\nHelper: Hey, hi are you doing today?\nSeeker: I'm okay i guess. How are you?\nHelper: I'm pretty good, I can't complain. Is there any thing going on with your life that you would like to discuss?\nSeeker: My marriage recently fell apart and i had to relocate to NC with my children. That's going as well as you would think it is.\nHelper: I know separation isn't easy, especially with children involved. How are you coping with this transition?\nSeeker: I guess im okay, a little shaky and still find myself in tears from time to time. Honestly it is nothing new for me. I've suffered from depressions since i was a young teen\nHelper: Well breakup is not easy so what you're feeling is normal. Have you ever sought out professional help for depression?\n\n### Response:",
+    "model_response": {
+      "perfect": false,
+      "goodareas": [
+        "Suggestions"
+      ],
+      "feedback": "I found our conversation very helpful. It was nice to be able to talk about what has been happening in my life.",
+      "badareas": [
+        "Questions",
+        "Validation"
+      ],
+      "alternative": "It would have been great if the Helper had provided some alternative suggestions and ideas to deal with my situation.",
+      "self_score": 1.4975666999816895e-06
+    },
+    "reference_response": {
+      "helper": "Well breakup is not easy so what you're feeling is normal. Have you ever sought out professional help for depression?",
+      "perfect": false,
+      "goodareas": [
+        "Empathy",
+        "Validation",
+        "Questions"
+      ],
+      "feedback": "The helper normalizes the seeker\u2019s feelings and asks about professional help, which is supportive. Minor grammar issues could be improved.",
+      "badareas": [
+        "Structure",
+        "Professionalism"
+      ],
+      "alternative": "Breakups are really hard, and it's normal to feel this way. Have you considered seeking professional help for your depression?"
+    },
+    "helper_index": 3,
+    "conv_index": 0
+  },
+  {
+    "prompt": "<s>Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive feedback to the Helper's last response.\n\n### Input:\nSeeker: I'm okay i guess. How are you?\nHelper: I'm pretty good, I can't complain. Is there any thing going on with your life that you would like to discuss?\nSeeker: My marriage recently fell apart and i had to relocate to NC with my children. That's going as well as you would think it is.\nHelper: I know separation isn't easy, especially with children involved. How are you coping with this transition?\nSeeker: I guess im okay, a little shaky and still find myself in tears from time to time. Honestly it is nothing new for me. I've suffered from depressions since i was a young teen\nHelper: Well breakup is not easy so what you're feeling is normal. Have you ever sought out professional help for depression?\nSeeker: Yes I go to the local mental health. I'm actually bipolar 1 which kinda makes my depression a little worse. I see a counselor twice a month. I still however have some trouble in between visits. I just can not afford to be seen more often.\nHelper: Are there hobbies or activities that you do that help you cope with issues such as jogging, reading, etc.?\n\n### Response:",
+    "model_response": {
+      "perfect": false,
+      "goodareas": [
+        "Questions",
+        "Suggestions"
+      ],
+      "feedback": "The helper asked questions about how you were doing during the conversation, but then quickly changed the subject to their own feelings, making the conversation feel a bit unbalanced.",
+      "badareas": [
+        "Validation"
+      ],
+      "alternative": "The helper could have provided more validation by acknowledging how difficult it must have been for you to talk about your recent breakup and relocation.",
+      "self_score": 1.996755599975586e-06
+    },
+    "reference_response": {
+      "helper": "Are there hobbies or activities that you do that help you cope with issues such as jogging, reading, etc.?",
+      "perfect": true,
+      "goodareas": [
+        "Questions",
+        "Reflections",
+        "Suggestions"
+      ],
+      "feedback": "The helper asks a constructive question to explore coping mechanisms, which is appropriate and supportive.",
+      "badareas": [],
+      "alternative": ""
+    },
+    "helper_index": 4,
+    "conv_index": 0
+  },
+  {
+    "prompt": "<s>Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive feedback to the Helper's last response.\n\n### Input:\nSeeker: Yes I go to the local mental health. I'm actually bipolar 1 which kinda makes my depression a little worse. I see a counselor twice a month. I still however have some trouble in between visits. I just can not afford to be seen more often.\nHelper: Are there hobbies or activities that you do that help you cope with issues such as jogging, reading, etc.?\nSeeker: I read a lot and play rpg games to distract myself. My kids are a big help too. ill admit there are some days despite trying to distract myself i stuggle.\nHelper: Its good to see that you have activities you participate in that helps you cope. I also play video games to just get away mentally too. But yes, even hobbies are not the cure for issue but rather helps with the symptoms.\n\n### Response:",
+    "model_response": {
+      "perfect": true,
+      "goodareas": [
+        "Suggestions"
+      ],
+      "feedback": "Your suggestions are very good and helpful.",
+      "badareas": [],
+      "alternative": "There were no areas that needed improvement.",
+      "self_score": 9.238719940185547e-06
+    },
+    "reference_response": {
+      "helper": "Its good to see that you have activities you participate in that helps you cope. I also play video games to just get away mentally too. But yes, even hobbies are not the cure for issue but rather helps with the symptoms.",
+      "perfect": false,
+      "goodareas": [
+        "Validation",
+        "Empathy"
+      ],
+      "feedback": "The helper validates the seeker\u2019s coping strategies and shares a personal connection. Minor grammar issues and informal phrasing reduce professionalism.",
+      "badareas": [
+        "Structure",
+        "Professionalism"
+      ],
+      "alternative": "It's great that you have hobbies to help you cope. While they don't solve everything, they can help manage symptoms and give you a mental break."
+    },
+    "helper_index": 5,
+    "conv_index": 0
+  },
+  {
+    "prompt": "<s>Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive feedback to the Helper's last response.\n\n### Input:\nSeeker: Yes I go to the local mental health. I'm actually bipolar 1 which kinda makes my depression a little worse. I see a counselor twice a month. I still however have some trouble in between visits. I just can not afford to be seen more often.\nHelper: Are there hobbies or activities that you do that help you cope with issues such as jogging, reading, etc.?\nSeeker: I read a lot and play rpg games to distract myself. My kids are a big help too. ill admit there are some days despite trying to distract myself i stuggle.\nHelper: Its good to see that you have activities you participate in that helps you cope. I also play video games to just get away mentally too. But yes, even hobbies are not the cure for issue but rather helps with the symptoms.\nSeeker: Oh really what kinda video games to you escape into? I like RPG, romance, adventure, and simulation\nHelper: I love to play shooters and sports lol. I will be getting into the VR world very soon.\n\n### Response:",
+    "model_response": {
+      "perfect": false,
+      "goodareas": [
+        "Reflections",
+        "Suggestions"
+      ],
+      "feedback": "The Helper provided good suggestions.",
+      "badareas": [
+        "Questions"
+      ],
+      "alternative": "It would have been great if the Helper could provide more open-ended questions.",
+      "self_score": 4.202127456665039e-06
+    },
+    "reference_response": {
+      "helper": "I love to play shooters and sports lol. I will be getting into the VR world very soon.",
+      "perfect": false,
+      "goodareas": [
+        "Self-disclosure",
+        "Empathy"
+      ],
+      "feedback": "The helper shares personal interests, which builds rapport. Informal language ('lol') and lack of reflection on the seeker\u2019s interest slightly reduce supportiveness.",
+      "badareas": [
+        "Structure",
+        "Professionalism",
+        "Validation"
+      ],
+      "alternative": "I enjoy playing shooters and sports games. I\u2019m also planning to explore VR gaming soon. What about you\u2014what kind of games do you enjoy most?"
+    },
+    "helper_index": 6,
+    "conv_index": 0
+  },
+  {
+    "prompt": "<s>Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive feedback to the Helper's last response.\n\n### Input:\nSeeker: Yes I go to the local mental health. I'm actually bipolar 1 which kinda makes my depression a little worse. I see a counselor twice a month. I still however have some trouble in between visits. I just can not afford to be seen more often.\nHelper: Are there hobbies or activities that you do that help you cope with issues such as jogging, reading, etc.?\nSeeker: I read a lot and play rpg games to distract myself. My kids are a big help too. ill admit there are some days despite trying to distract myself i stuggle.\nHelper: Its good to see that you have activities you participate in that helps you cope. I also play video games to just get away mentally too. But yes, even hobbies are not the cure for issue but rather helps with the symptoms.\nSeeker: Oh really what kinda video games to you escape into? I like RPG, romance, adventure, and simulation\nHelper: I love to play shooters and sports lol. I will be getting into the VR world very soon.\nSeeker: Oh i love some shooters. But VR scares me honestly. I heard it can cause seizures\nHelper: I'm scared as well as it may feel too realistic for me.\n\n### Response:",
+    "model_response": {
+      "perfect": true,
+      "goodareas": [
+        "Reflections",
+        "Questions"
+      ],
+      "feedback": "The helper did a great job asking questions and providing suggestions. They were empathetic and professional.",
+      "badareas": [
+        "Suggestions"
+      ],
+      "alternative": "To improve, the helper could provide more suggestions and less open-ended questions.",
+      "self_score": 8.225440979003906e-06
+    },
+    "reference_response": {
+      "helper": "I'm scared as well as it may feel too realistic for me.",
+      "perfect": false,
+      "goodareas": [
+        "Empathy",
+        "Self-disclosure"
+      ],
+      "feedback": "The helper empathizes with the seeker\u2019s concern about VR, which is good. Minor grammar issues reduce clarity.",
+      "badareas": [
+        "Structure",
+        "Professionalism",
+        "Questions",
+        "Reflections"
+      ],
+      "alternative": "I can understand that\u2014it might feel too realistic for me too. Have you tried any VR games before?"
+    },
+    "helper_index": 7,
+    "conv_index": 0
+  },
+  {
+    "prompt": "<s>Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive feedback to the Helper's last response.\n\n### Input:\nSeeker: I read a lot and play rpg games to distract myself. My kids are a big help too. ill admit there are some days despite trying to distract myself i stuggle.\nHelper: Its good to see that you have activities you participate in that helps you cope. I also play video games to just get away mentally too. But yes, even hobbies are not the cure for issue but rather helps with the symptoms.\nSeeker: Oh really what kinda video games to you escape into? I like RPG, romance, adventure, and simulation\nHelper: I love to play shooters and sports lol. I will be getting into the VR world very soon.\nSeeker: Oh i love some shooters. But VR scares me honestly. I heard it can cause seizures\nHelper: I'm scared as well as it may feel too realistic for me.\nSeeker: Yea god forbid playing a shooter in VR O.o\nHelper: hahaha...Have you tslked to family and friends about the situation? How did they respond and what suggestions did they offer?\n\n### Response:",
+    "model_response": {
+      "perfect": false,
+      "goodareas": [
+        "Reflections",
+        "Suggestions"
+      ],
+      "feedback": "The helper provided a reflection on their own experience which helped me feel less alone. They also suggested alternative strategies for dealing with stress and anxiety.",
+      "badareas": [],
+      "alternative": "Instead of discussing personal preferences for video games, the helper could provide suggestions for stress-reducing activities such as exercise, meditation, or deep breathing exercises.",
+      "self_score": 1.8924474716186523e-06
+    },
+    "reference_response": {
+      "helper": "hahaha...Have you tslked to family and friends about the situation? How did they respond and what suggestions did they offer?",
+      "perfect": false,
+      "goodareas": [
+        "Questions"
+      ],
+      "feedback": "The helper asks a relevant question to explore support networks. Humor and typos ('tslked') reduce professionalism.",
+      "badareas": [
+        "Professionalism",
+        "Structure",
+        "Empathy",
+        "Validation"
+      ],
+      "alternative": "Have you had a chance to talk to family or friends about the situation? How did they respond and what advice did they give?"
+    },
+    "helper_index": 8,
+    "conv_index": 0
+  },
+  {
+    "prompt": "<s>Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive feedback to the Helper's last response.\n\n### Input:\nSeeker: I read a lot and play rpg games to distract myself. My kids are a big help too. ill admit there are some days despite trying to distract myself i stuggle.\nHelper: Its good to see that you have activities you participate in that helps you cope. I also play video games to just get away mentally too. But yes, even hobbies are not the cure for issue but rather helps with the symptoms.\nSeeker: Oh really what kinda video games to you escape into? I like RPG, romance, adventure, and simulation\nHelper: I love to play shooters and sports lol. I will be getting into the VR world very soon.\nSeeker: Oh i love some shooters. But VR scares me honestly. I heard it can cause seizures\nHelper: I'm scared as well as it may feel too realistic for me.\nSeeker: Yea god forbid playing a shooter in VR O.o\nHelper: hahaha...Have you tslked to family and friends about the situation? How did they respond and what suggestions did they offer?\nSeeker: Well my mama suggested i just forget my ex and not be depressed. My grandpa suggested once i get divorced i should just move on. My brother asked if i wanted him to beat his ass XD lol So not much help honestly\nHelper: Do you want the relationship to be over or you are truly done and want to move on?\n\n### Response:",
+    "model_response": {
+      "perfect": false,
+      "goodareas": [
+        "Reflections",
+        "Questions",
+        "Suggestions"
+      ],
+      "feedback": "The helper did a great job of reflecting back the seeker's thoughts and emotions. They also provided some good suggestions and asked some thoughtful questions.",
+      "badareas": [],
+      "alternative": "",
+      "self_score": 3.2335519790649414e-06
+    },
+    "reference_response": {
+      "helper": "Do you want the relationship to be over or you are truly done and want to move on?",
+      "perfect": false,
+      "goodareas": [
+        "Questions",
+        "Reflections"
+      ],
+      "feedback": "The helper prompts the seeker to reflect on their feelings, which is supportive. Minor grammatical restructuring would improve clarity.",
+      "badareas": [
+        "Professionalism",
+        "Empathy",
+        "Validation",
+        "Structure"
+      ],
+      "alternative": "Do you feel ready to move on from the relationship, or are you still processing your feelings?"
+    },
+    "helper_index": 9,
+    "conv_index": 0
+  },
+  {
+    "prompt": "<s>Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive feedback to the Helper's last response.\n\n### Input:\nSeeker: I read a lot and play rpg games to distract myself. My kids are a big help too. ill admit there are some days despite trying to distract myself i stuggle.\nHelper: Its good to see that you have activities you participate in that helps you cope. I also play video games to just get away mentally too. But yes, even hobbies are not the cure for issue but rather helps with the symptoms.\nSeeker: Oh really what kinda video games to you escape into? I like RPG, romance, adventure, and simulation\nHelper: I love to play shooters and sports lol. I will be getting into the VR world very soon.\nSeeker: Oh i love some shooters. But VR scares me honestly. I heard it can cause seizures\nHelper: I'm scared as well as it may feel too realistic for me.\nSeeker: Yea god forbid playing a shooter in VR O.o\nHelper: hahaha...Have you tslked to family and friends about the situation? How did they respond and what suggestions did they offer?\nSeeker: Well my mama suggested i just forget my ex and not be depressed. My grandpa suggested once i get divorced i should just move on. My brother asked if i wanted him to beat his ass XD lol So not much help honestly\nHelper: Do you want the relationship to be over or you are truly done and want to move on?\nSeeker: I realize i am glad its over. I realize i did not love him like i thought i did. I'm sad that my babies had to suffer for me to realize this.\nHelper: Although it's tough for the children, it's positive to hear that maybe it was for the best. The family seemed to echo your same feelings so it could be for the best.\n\n### Response:",
+    "model_response": {
+      "perfect": false,
+      "goodareas": [
+        "Reflections",
+        "Questions"
+      ],
+      "feedback": "The Helper asks relevant questions to encourage the Seeker to open up and share her feelings.",
+      "badareas": [
+        "Suggestions"
+      ],
+      "alternative": "Instead of giving suggestions, the Helper could have provided more validation and empathy.",
+      "self_score": 4.649162292480469e-06
+    },
+    "reference_response": {
+      "helper": "Although it's tough for the children, it's positive to hear that maybe it was for the best. The family seemed to echo your same feelings so it could be for the best.",
+      "perfect": false,
+      "goodareas": [
+        "Validation",
+        "Empathy"
+      ],
+      "feedback": "The helper validates the seeker\u2019s perspective and normalizes the situation. Repetition of 'for the best' reduces fluidity and professionalism.",
+      "badareas": [
+        "Structure",
+        "Professionalism",
+        "Suggestions"
+      ],
+      "alternative": "Although it\u2019s tough for the children, it sounds like this might have been the best decision. It\u2019s encouraging that your family seems to agree."
+    },
+    "helper_index": 10,
+    "conv_index": 0
+  },
+  {
+    "prompt": "<s>Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive feedback to the Helper's last response.\n\n### Input:\nSeeker: I read a lot and play rpg games to distract myself. My kids are a big help too. ill admit there are some days despite trying to distract myself i stuggle.\nHelper: Its good to see that you have activities you participate in that helps you cope. I also play video games to just get away mentally too. But yes, even hobbies are not the cure for issue but rather helps with the symptoms.\nSeeker: Oh really what kinda video games to you escape into? I like RPG, romance, adventure, and simulation\nHelper: I love to play shooters and sports lol. I will be getting into the VR world very soon.\nSeeker: Oh i love some shooters. But VR scares me honestly. I heard it can cause seizures\nHelper: I'm scared as well as it may feel too realistic for me.\nSeeker: Yea god forbid playing a shooter in VR O.o\nHelper: hahaha...Have you tslked to family and friends about the situation? How did they respond and what suggestions did they offer?\nSeeker: Well my mama suggested i just forget my ex and not be depressed. My grandpa suggested once i get divorced i should just move on. My brother asked if i wanted him to beat his ass XD lol So not much help honestly\nHelper: Do you want the relationship to be over or you are truly done and want to move on?\nSeeker: I realize i am glad its over. I realize i did not love him like i thought i did. I'm sad that my babies had to suffer for me to realize this.\nHelper: Although it's tough for the children, it's positive to hear that maybe it was for the best. The family seemed to echo your same feelings so it could be for the best.\nSeeker: I certainly hope so. I wonder sometimes. I hope i haven't ruined my kids lives by leaving their father.\nHelper: Some children may act out if they have trouble expressing how they feel. I would suggest having regular talks with them and being transparent.\n\n### Response:",
+    "model_response": {
+      "perfect": false,
+      "goodareas": [
+        "Questions"
+      ],
+      "feedback": "The helper provided questions that helped the seeker open up about her thoughts and feelings. However, the helper could have explored other areas such as the seeker's feelings about her ex-husband and her fears about how her children might be affected.",
+      "badareas": [
+        "Suggestions",
+        "Validation"
+      ],
+      "alternative": "In the future, the helper could ask more open-ended questions that allow the seeker to share more of her thoughts and feelings. Additionally, the helper could provide more validation and empathy towards the seeker's feelings and concerns.",
+      "self_score": 1.7657876014709473e-06
+    },
+    "reference_response": {
+      "helper": "Some children may act out if they have trouble expressing how they feel. I would suggest having regular talks with them and being transparent.",
+      "perfect": true,
+      "goodareas": [
+        "Suggestions",
+        "Professionalism",
+        "Validation"
+      ],
+      "feedback": "The helper offers practical advice and validates the seeker\u2019s concern. Clear and professional.",
+      "badareas": [],
+      "alternative": ""
+    },
+    "helper_index": 11,
+    "conv_index": 0
+  },
+  {
+    "prompt": "<s>Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive feedback to the Helper's last response.\n\n### Input:\nHelper: hahaha...Have you tslked to family and friends about the situation? How did they respond and what suggestions did they offer?\nSeeker: Well my mama suggested i just forget my ex and not be depressed. My grandpa suggested once i get divorced i should just move on. My brother asked if i wanted him to beat his ass XD lol So not much help honestly\nHelper: Do you want the relationship to be over or you are truly done and want to move on?\nSeeker: I realize i am glad its over. I realize i did not love him like i thought i did. I'm sad that my babies had to suffer for me to realize this.\nHelper: Although it's tough for the children, it's positive to hear that maybe it was for the best. The family seemed to echo your same feelings so it could be for the best.\nSeeker: I certainly hope so. I wonder sometimes. I hope i haven't ruined my kids lives by leaving their father.\nHelper: Some children may act out if they have trouble expressing how they feel. I would suggest having regular talks with them and being transparent.\nSeeker: Yes we had a little trouble with my 8 year old. He thought i and his grandma chased his daddy away. He acted out a lot till we set down with him and explained what happened.\nHelper: Oh wow, well its good that an explanation was there for him to understand. As time goes on, it will become easier\n\n### Response:",
+    "model_response": {
+      "perfect": false,
+      "goodareas": [
+        "Reflections"
+      ],
+      "feedback": "Overall the helper made some great insights but at times their responses felt a bit off. They tried to provide some helpful advice but it didn't quite land right.",
+      "badareas": [
+        "Questions",
+        "Suggestions"
+      ],
+      "alternative": "Instead of asking questions that didn't quite align with the seeker's needs, the helper could have asked more open-ended questions to encourage the seeker to share more about her thoughts and feelings.",
+      "self_score": 3.680586814880371e-06
+    },
+    "reference_response": {
+      "helper": "Oh wow, well its good that an explanation was there for him to understand. As time goes on, it will become easier",
+      "perfect": false,
+      "goodareas": [
+        "Validation",
+        "Empathy"
+      ],
+      "feedback": "The helper validates the seeker\u2019s effort and reassures them. Minor grammar issues ('its' \u2192 'it's') reduce professionalism.",
+      "badareas": [
+        "Structure",
+        "Suggestions"
+      ],
+      "alternative": "It\u2019s great that you were able to explain things to him. Over time, it should get easier for him to understand and adjust."
+    },
+    "helper_index": 12,
+    "conv_index": 0
+  },
+  {
+    "prompt": "<s>Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive feedback to the Helper's last response.\n\n### Input:\nHelper: hahaha...Have you tslked to family and friends about the situation? How did they respond and what suggestions did they offer?\nSeeker: Well my mama suggested i just forget my ex and not be depressed. My grandpa suggested once i get divorced i should just move on. My brother asked if i wanted him to beat his ass XD lol So not much help honestly\nHelper: Do you want the relationship to be over or you are truly done and want to move on?\nSeeker: I realize i am glad its over. I realize i did not love him like i thought i did. I'm sad that my babies had to suffer for me to realize this.\nHelper: Although it's tough for the children, it's positive to hear that maybe it was for the best. The family seemed to echo your same feelings so it could be for the best.\nSeeker: I certainly hope so. I wonder sometimes. I hope i haven't ruined my kids lives by leaving their father.\nHelper: Some children may act out if they have trouble expressing how they feel. I would suggest having regular talks with them and being transparent.\nSeeker: Yes we had a little trouble with my 8 year old. He thought i and his grandma chased his daddy away. He acted out a lot till we set down with him and explained what happened.\nHelper: Oh wow, well its good that an explanation was there for him to understand. As time goes on, it will become easier\nSeeker: I sure hope so. Thanks so much for your time. You really made me feel better about the situation. I actually enjoyed this hit\nHelper: No problem, the pleasure was all mines!\n\n### Response:",
+    "model_response": {
+      "perfect": false,
+      "goodareas": [
+        "Suggestions"
+      ],
+      "feedback": "I think the helper provided some useful suggestions and reflections. However, at the end of the conversation, he didn't seem very empathetic and understanding of the seeker's perspective.",
+      "badareas": [
+        "Validation",
+        "Empathy"
+      ],
+      "alternative": "Maybe instead of asking the seeker to be more empathetic towards the helper's situation, the helper could have reflected back on the seeker's words and shown a deeper understanding of their emotions and experiences.",
+      "self_score": 2.995133399963379e-06
+    },
+    "reference_response": {
+      "helper": "No problem, the pleasure was all mines!",
+      "perfect": false,
+      "goodareas": [
+        "Professionalism"
+      ],
+      "feedback": "The helper closes the conversation warmly, but the typo ('mines' \u2192 'mine') reduces professionalism.",
+      "badareas": [
+        "Structure",
+        "Grammar"
+      ],
+      "alternative": "No problem, the pleasure was all mine!"
+    },
+    "helper_index": 13,
+    "conv_index": 0
+  },
+  {
+    "prompt": "<s>Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive feedback to the Helper's last response.\n\n### Input:\nHelper: hahaha...Have you tslked to family and friends about the situation? How did they respond and what suggestions did they offer?\nSeeker: Well my mama suggested i just forget my ex and not be depressed. My grandpa suggested once i get divorced i should just move on. My brother asked if i wanted him to beat his ass XD lol So not much help honestly\nHelper: Do you want the relationship to be over or you are truly done and want to move on?\nSeeker: I realize i am glad its over. I realize i did not love him like i thought i did. I'm sad that my babies had to suffer for me to realize this.\nHelper: Although it's tough for the children, it's positive to hear that maybe it was for the best. The family seemed to echo your same feelings so it could be for the best.\nSeeker: I certainly hope so. I wonder sometimes. I hope i haven't ruined my kids lives by leaving their father.\nHelper: Some children may act out if they have trouble expressing how they feel. I would suggest having regular talks with them and being transparent.\nSeeker: Yes we had a little trouble with my 8 year old. He thought i and his grandma chased his daddy away. He acted out a lot till we set down with him and explained what happened.\nHelper: Oh wow, well its good that an explanation was there for him to understand. As time goes on, it will become easier\nSeeker: I sure hope so. Thanks so much for your time. You really made me feel better about the situation. I actually enjoyed this hit\nHelper: No problem, the pleasure was all mines!\nSeeker: ^-^ have a good day sugar!\nHelper: You too, thanks!\n\n### Response:",
+    "model_response": {
+      "perfect": false,
+      "goodareas": [
+        "Reflections",
+        "Suggestions"
+      ],
+      "feedback": "The helper did a great job at helping the seeker reflect on her past relationship. The helper also gave some very useful suggestions on how to deal with the children. However, the helper could have asked more open ended questions allowing the seeker to share her thoughts and emotions in greater detail.",
+      "badareas": [
+        "Questions"
+      ],
+      "alternative": "Instead of asking yes or no type questions, the helper could have asked more open-ended questions such as 'What do you think led to the end of your relationship?' or 'How do you think your children are feeling right now?'",
+      "self_score": 1.1265277862548828e-05
+    },
+    "reference_response": {
+      "helper": "You too, thanks!",
+      "perfect": true,
+      "goodareas": [
+        "Professionalism",
+        "Politeness"
+      ],
+      "feedback": "The helper responds politely and appropriately closes the conversation.",
+      "badareas": [],
+      "alternative": ""
+    },
+    "helper_index": 14,
+    "conv_index": 0
+  }
+]
